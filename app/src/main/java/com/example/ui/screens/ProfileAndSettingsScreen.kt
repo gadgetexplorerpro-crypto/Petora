@@ -63,6 +63,7 @@ fun ProfileAndSettingsScreen(
     var termsUrlInput by remember(prefs.termsGithubUrl) { mutableStateOf(prefs.termsGithubUrl) }
     var deleteAccountUrlInput by remember(prefs.deleteAccountGithubUrl) { mutableStateOf(prefs.deleteAccountGithubUrl) }
     var deleteDataUrlInput by remember(prefs.deleteDataGithubUrl) { mutableStateOf(prefs.deleteDataGithubUrl) }
+    var githubRepoInput by remember { mutableStateOf("") }
     var showEditLegalUrls by remember { mutableStateOf(false) }
 
     var showDeleteAllConfirm by remember { mutableStateOf(false) }
@@ -704,6 +705,20 @@ fun ProfileAndSettingsScreen(
                         }
                     )
 
+                    val usingSampleUrls = listOf(
+                        prefs.privacyPolicyGithubUrl,
+                        prefs.deleteAccountGithubUrl,
+                        prefs.deleteDataGithubUrl
+                    ).any { PetoraLegalConfig.isPlaceholderGithubUrl(it) }
+
+                    if (usingSampleUrls) {
+                        PetoraStateBannerCard(
+                            icon = Icons.Outlined.LinkOff,
+                            title = "Replace Sample GitHub URLs Before Play Store Release",
+                            message = "The default petora-care/petora-legal sample URLs return 404 until hosted. Push this project (containing legal/ and docs/) to your GitHub repo, then tap 'Customize GitHub Legal URLs' below to auto-fill your live URLs."
+                        )
+                    }
+
                     PetoraOutlinedButton(
                         text = if (showEditLegalUrls) "Hide GitHub URL Editor" else "Customize GitHub Legal URLs",
                         icon = Icons.Outlined.Edit,
@@ -715,6 +730,31 @@ fun ProfileAndSettingsScreen(
 
                     if (showEditLegalUrls) {
                         Column(verticalArrangement = Arrangement.spacedBy(PetoraSpacing.sm)) {
+                            PetoraTextField(
+                                value = githubRepoInput,
+                                onValueChange = { githubRepoInput = it },
+                                label = "Quick Auto-Fill from Your GitHub Repo URL",
+                                placeholder = "https://github.com/username/petora",
+                                leadingIcon = Icons.Outlined.Link
+                            )
+                            PetoraSecondaryButton(
+                                text = "Auto-Fill All 4 Legal Links",
+                                icon = Icons.Outlined.AutoFixHigh,
+                                onClick = {
+                                    val generated = PetoraLegalConfig.buildUrlsFromGithubRepo(githubRepoInput)
+                                    if (generated != null) {
+                                        privacyUrlInput = generated[0]
+                                        termsUrlInput = generated[1]
+                                        deleteAccountUrlInput = generated[2]
+                                        deleteDataUrlInput = generated[3]
+                                        viewModel.showMessage("Populated all 4 GitHub URLs. Tap Save to apply.")
+                                    } else {
+                                        viewModel.showMessage("Enter a valid GitHub repo URL like https://github.com/user/repo")
+                                    }
+                                },
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                             PetoraTextField(
                                 value = privacyUrlInput,
                                 onValueChange = { privacyUrlInput = it },
