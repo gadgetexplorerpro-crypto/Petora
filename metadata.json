@@ -1,0 +1,6 @@
+{
+  "name": "Petora",
+  "description": "Everything Your Pet Needs, In One Place. Complete offline-first pet care, health records, vaccinations, medications, feeding, grooming, appointments, activities, expenses, document vault, and care library.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

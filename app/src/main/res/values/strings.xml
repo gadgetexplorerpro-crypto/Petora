@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Petora</string>
+    <string name="app_tagline">Everything Your Pet Needs, In One Place.</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_pets">My Pets</string>
+    <string name="nav_care">Care</string>
+    <string name="nav_calendar">Calendar</string>
+    <string name="nav_profile">Profile</string>
+    <string name="vet_disclaimer">Petora is a recordkeeping, planning, and general educational tool, not a veterinary diagnostic service. Always consult a licensed veterinarian if your pet appears ill, injured, or in distress.</string>
+</resources>
