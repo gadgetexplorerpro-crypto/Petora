@@ -93,7 +93,7 @@ fun PetoraAnimatedSplashScreen(
                     color = MaterialTheme.colorScheme.surface
                 ) {
                     Image(
-                        painter = painterResource(id = R.drawable.img_petora_icon_1796456457762),
+                        painter = painterResource(id = R.drawable.img_petora_logo),
                         contentDescription = "Petora brand logo",
                         contentScale = ContentScale.Crop,
                         modifier = Modifier
@@ -192,7 +192,7 @@ fun PetoraOnboardingScreen(
                     horizontalArrangement = Arrangement.spacedBy(PetoraSpacing.sm)
                 ) {
                     Image(
-                        painter = painterResource(id = R.drawable.img_petora_icon_1796456457762),
+                        painter = painterResource(id = R.drawable.img_petora_logo),
                         contentDescription = "Petora emblem",
                         contentScale = ContentScale.Crop,
                         modifier = Modifier

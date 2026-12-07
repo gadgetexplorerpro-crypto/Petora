@@ -3,6 +3,6 @@
     <item
         android:width="66dp"
         android:height="66dp"
-        android:drawable="@drawable/img_petora_icon_1796456457762"
+        android:drawable="@drawable/img_petora_logo"
         android:gravity="center" />
 </layer-list>

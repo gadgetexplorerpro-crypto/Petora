@@ -200,7 +200,7 @@ fun LoginScreen(
                                     horizontalArrangement = Arrangement.spacedBy(PetoraSpacing.md)
                                 ) {
                                     Image(
-                                        painter = painterResource(id = R.drawable.img_petora_icon_1796456457762),
+                                        painter = painterResource(id = R.drawable.img_petora_logo),
                                         contentDescription = "Petora emblem",
                                         contentScale = ContentScale.Crop,
                                         modifier = Modifier
