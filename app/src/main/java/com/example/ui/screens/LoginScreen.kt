@@ -647,34 +647,47 @@ private fun EmbeddedLegalSubPageView(
             }
 
             // GitHub URL Card
+            val isPlaceholderUrl = PetoraLegalConfig.isPlaceholderGithubUrl(githubUrl)
             PetoraCard(
-                containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.55f),
+                containerColor = if (isPlaceholderUrl) {
+                    MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.65f)
+                } else {
+                    MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.55f)
+                },
                 elevation = PetoraElevation.small
             ) {
                 Text(
                     text = githubUrlLabel,
                     style = MaterialTheme.typography.labelLarge
                 )
-                Text(
-                    text = githubUrl,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.primary
-                )
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(PetoraSpacing.sm)
-                ) {
-                    PetoraSecondaryButton(
-                        text = "Open on GitHub",
-                        icon = Icons.AutoMirrored.Outlined.OpenInNew,
-                        onClick = onOpenGithubUrl,
-                        modifier = Modifier.weight(1f)
+                if (isPlaceholderUrl) {
+                    Text(
+                        text = "The complete policy above is always available offline in-app. Once this repository is published to GitHub, set your live GitHub repo URL in Profile & Settings > Customize GitHub Legal URLs.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
-                    PetoraOutlinedButton(
-                        text = "Copy URL",
-                        icon = Icons.Outlined.ContentCopy,
-                        onClick = onCopyGithubUrl
+                } else {
+                    Text(
+                        text = githubUrl,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.primary
                     )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(PetoraSpacing.sm)
+                    ) {
+                        PetoraSecondaryButton(
+                            text = "Open on GitHub",
+                            icon = Icons.AutoMirrored.Outlined.OpenInNew,
+                            onClick = onOpenGithubUrl,
+                            modifier = Modifier.weight(1f)
+                        )
+                        PetoraOutlinedButton(
+                            text = "Copy URL",
+                            icon = Icons.Outlined.ContentCopy,
+                            onClick = onCopyGithubUrl
+                        )
+                    }
                 }
             }
 

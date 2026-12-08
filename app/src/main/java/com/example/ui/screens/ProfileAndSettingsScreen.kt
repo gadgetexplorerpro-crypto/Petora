@@ -737,23 +737,43 @@ fun ProfileAndSettingsScreen(
                                 placeholder = "https://github.com/username/petora",
                                 leadingIcon = Icons.Outlined.Link
                             )
-                            PetoraSecondaryButton(
-                                text = "Auto-Fill All 4 Legal Links",
-                                icon = Icons.Outlined.AutoFixHigh,
-                                onClick = {
-                                    val generated = PetoraLegalConfig.buildUrlsFromGithubRepo(githubRepoInput)
-                                    if (generated != null) {
-                                        privacyUrlInput = generated[0]
-                                        termsUrlInput = generated[1]
-                                        deleteAccountUrlInput = generated[2]
-                                        deleteDataUrlInput = generated[3]
-                                        viewModel.showMessage("Populated all 4 GitHub URLs. Tap Save to apply.")
-                                    } else {
-                                        viewModel.showMessage("Enter a valid GitHub repo URL like https://github.com/user/repo")
-                                    }
-                                },
-                                modifier = Modifier.fillMaxWidth()
-                            )
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(PetoraSpacing.sm)
+                            ) {
+                                PetoraSecondaryButton(
+                                    text = "Repo (/legal/*.md)",
+                                    onClick = {
+                                        val generated = PetoraLegalConfig.buildUrlsFromGithubRepo(githubRepoInput)
+                                        if (generated != null) {
+                                            privacyUrlInput = generated[0]
+                                            termsUrlInput = generated[1]
+                                            deleteAccountUrlInput = generated[2]
+                                            deleteDataUrlInput = generated[3]
+                                            viewModel.showMessage("Populated GitHub Repo URLs. Tap Save to apply.")
+                                        } else {
+                                            viewModel.showMessage("Enter a valid GitHub repo URL like https://github.com/user/repo")
+                                        }
+                                    },
+                                    modifier = Modifier.weight(1f)
+                                )
+                                PetoraSecondaryButton(
+                                    text = "Pages (HTML)",
+                                    onClick = {
+                                        val generated = PetoraLegalConfig.buildGithubPagesUrlsFromRepo(githubRepoInput)
+                                        if (generated != null) {
+                                            privacyUrlInput = generated[0]
+                                            termsUrlInput = generated[1]
+                                            deleteAccountUrlInput = generated[2]
+                                            deleteDataUrlInput = generated[3]
+                                            viewModel.showMessage("Populated GitHub Pages HTML URLs. Tap Save to apply.")
+                                        } else {
+                                            viewModel.showMessage("Enter a valid GitHub repo URL like https://github.com/user/repo")
+                                        }
+                                    },
+                                    modifier = Modifier.weight(1f)
+                                )
+                            }
                             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                             PetoraTextField(
                                 value = privacyUrlInput,
@@ -840,6 +860,7 @@ private fun SettingsLegalUrlRow(
     onOpenGithub: () -> Unit,
     onCopy: () -> Unit
 ) {
+    val isPlaceholder = PetoraLegalConfig.isPlaceholderGithubUrl(url)
     Surface(
         shape = RoundedCornerShape(PetoraCorners.input),
         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
@@ -851,10 +872,10 @@ private fun SettingsLegalUrlRow(
         ) {
             Text(title, style = MaterialTheme.typography.titleSmall)
             Text(
-                text = url,
+                text = if (isPlaceholder) "Sample URL not hosted yet — customize below after pushing to GitHub" else url,
                 style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.primary,
-                maxLines = 1,
+                color = if (isPlaceholder) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.primary,
+                maxLines = if (isPlaceholder) 2 else 1,
                 overflow = TextOverflow.Ellipsis
             )
             Row(
@@ -867,16 +888,18 @@ private fun SettingsLegalUrlRow(
                     onClick = onReadInApp,
                     modifier = Modifier.weight(1f)
                 )
-                PetoraOutlinedButton(
-                    text = "GitHub",
-                    icon = Icons.AutoMirrored.Outlined.OpenInNew,
-                    onClick = onOpenGithub
-                )
-                IconButton(
-                    onClick = onCopy,
-                    modifier = Modifier.defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
-                ) {
-                    Icon(Icons.Outlined.ContentCopy, contentDescription = "Copy $title URL")
+                if (!isPlaceholder) {
+                    PetoraOutlinedButton(
+                        text = "GitHub",
+                        icon = Icons.AutoMirrored.Outlined.OpenInNew,
+                        onClick = onOpenGithub
+                    )
+                    IconButton(
+                        onClick = onCopy,
+                        modifier = Modifier.defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
+                    ) {
+                        Icon(Icons.Outlined.ContentCopy, contentDescription = "Copy $title URL")
+                    }
                 }
             }
         }

@@ -42,6 +42,29 @@ object PetoraLegalConfig {
         )
     }
 
+    fun buildGithubPagesUrlsFromRepo(repoUrl: String): List<String>? {
+        val cleaned = repoUrl.trim().removeSuffix("/")
+        if (cleaned.isBlank()) return null
+        val normalized = if (cleaned.startsWith("http://") || cleaned.startsWith("https://")) {
+            cleaned
+        } else {
+            "https://$cleaned"
+        }
+        val baseRepo = normalized.substringBefore("/blob/").substringBefore("/tree/").removeSuffix(".git")
+        val pathPart = baseRepo.substringAfter("github.com/", missingDelimiterValue = "")
+        val segments = pathPart.split("/").filter { it.isNotBlank() }
+        if (segments.size < 2) return null
+        val owner = segments[0].lowercase()
+        val repo = segments[1]
+        val pagesBase = "https://$owner.github.io/$repo"
+        return listOf(
+            "$pagesBase/privacy-policy.html",
+            "$pagesBase/terms.html",
+            "$pagesBase/delete-account.html",
+            "$pagesBase/delete-data.html"
+        )
+    }
+
     val privacyPolicySections: List<Pair<String, String>> = listOf(
         "1. Authentication & Offline-First Local Storage" to
             "Petora uses Google Sign-In (Firebase Authentication) when you sign in with Google, or lets you use offline Guest Mode. All pet profiles, health records, vaccination certificates, medications, feeding logs, expenses, journals, and uploaded documents are stored locally on your Android device in a private Room SQLite database and app-private storage.",
