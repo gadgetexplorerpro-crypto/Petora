@@ -9,16 +9,16 @@ import java.security.MessageDigest
 
 object PetoraLegalConfig {
     const val PRIVACY_POLICY_GITHUB_URL =
-        "https://github.com/petora-care/petora-legal/blob/main/PRIVACY_POLICY.md"
+        "https://github.com/gadgetexplorerpro-crypto/Petora/blob/main/PRIVACY_POLICY.md"
     const val TERMS_GITHUB_URL =
-        "https://github.com/petora-care/petora-legal/blob/main/TERMS_AND_CONDITIONS.md"
+        "https://github.com/gadgetexplorerpro-crypto/Petora/blob/main/TERMS_AND_CONDITIONS.md"
     const val DELETE_ACCOUNT_GITHUB_URL =
-        "https://github.com/petora-care/petora-legal/blob/main/DELETE_ACCOUNT.md"
+        "https://github.com/gadgetexplorerpro-crypto/Petora/blob/main/DELETE_ACCOUNT.md"
     const val DELETE_DATA_GITHUB_URL =
-        "https://github.com/petora-care/petora-legal/blob/main/DELETE_DATA.md"
+        "https://github.com/gadgetexplorerpro-crypto/Petora/blob/main/DELETE_DATA.md"
 
     fun isPlaceholderGithubUrl(url: String): Boolean =
-        url.contains("github.com/petora-care/petora-legal", ignoreCase = true)
+        url.isBlank() || url.contains("github.com/petora-care/petora-legal", ignoreCase = true)
 
     /**
      * Converts a user's GitHub repository URL (e.g. https://github.com/user/repo)

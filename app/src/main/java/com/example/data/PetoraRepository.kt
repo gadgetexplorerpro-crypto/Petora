@@ -49,6 +49,28 @@ class PetoraRepository(
             if (existingPets.isEmpty()) {
                 seedInitialRealisticRecords()
             }
+        } else if (
+            com.example.util.PetoraLegalConfig.isPlaceholderGithubUrl(currentPrefs.privacyPolicyGithubUrl) ||
+            com.example.util.PetoraLegalConfig.isPlaceholderGithubUrl(currentPrefs.termsGithubUrl) ||
+            com.example.util.PetoraLegalConfig.isPlaceholderGithubUrl(currentPrefs.deleteAccountGithubUrl) ||
+            com.example.util.PetoraLegalConfig.isPlaceholderGithubUrl(currentPrefs.deleteDataGithubUrl)
+        ) {
+            dao.saveUserPreferences(
+                currentPrefs.copy(
+                    privacyPolicyGithubUrl = if (com.example.util.PetoraLegalConfig.isPlaceholderGithubUrl(currentPrefs.privacyPolicyGithubUrl)) {
+                        com.example.util.PetoraLegalConfig.PRIVACY_POLICY_GITHUB_URL
+                    } else currentPrefs.privacyPolicyGithubUrl,
+                    termsGithubUrl = if (com.example.util.PetoraLegalConfig.isPlaceholderGithubUrl(currentPrefs.termsGithubUrl)) {
+                        com.example.util.PetoraLegalConfig.TERMS_GITHUB_URL
+                    } else currentPrefs.termsGithubUrl,
+                    deleteAccountGithubUrl = if (com.example.util.PetoraLegalConfig.isPlaceholderGithubUrl(currentPrefs.deleteAccountGithubUrl)) {
+                        com.example.util.PetoraLegalConfig.DELETE_ACCOUNT_GITHUB_URL
+                    } else currentPrefs.deleteAccountGithubUrl,
+                    deleteDataGithubUrl = if (com.example.util.PetoraLegalConfig.isPlaceholderGithubUrl(currentPrefs.deleteDataGithubUrl)) {
+                        com.example.util.PetoraLegalConfig.DELETE_DATA_GITHUB_URL
+                    } else currentPrefs.deleteDataGithubUrl
+                )
+            )
         }
     }
 
